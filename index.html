@@ -9,11 +9,8 @@
   [2026-12-16 18:37] Updated headline and descriptions from "Data Cleansing" to "Data Manipulation", and updated physical venue terms to Klang Valley (with other locations subject to prior mutual agreement by all parties).
   [2026-12-16 18:44] Added Technical Prerequisites callout requiring participants to bring their own Windows OS laptop with Microsoft Excel version 2020 or above installed, plus dynamic requirement reminder in the booking summary.
   [2026-12-16 18:56] Added "Your Trainer & Contact" profile card featuring Rosman Muji's portrait photo, 20+ years spreadsheet & 35 years software development background, phone number (+60 19-382 7279), and direct WhatsApp inquiry button with pre-filled course details.
-  [2026-12-16 19:49] Re-embedded Rosman Muji's portrait photo directly as a compact base64 JPEG (~6 KB) inside excel-google-sheets-training-v10.html.
-  [2026-12-17 07:23] Added dynamic Google Form pre-fill URL builder in excel-google-sheets-training-v11.html.
-  [2026-12-17 09:48] Wired live Google Form URL and automatic today's Submission Date pre-fill (entry.212453366) in excel-google-sheets-training-v12.html.
-  [2026-12-17 10:04] Wired verified Google Form entry IDs for Role Type (entry.493980699), Class (entry.521687082), and Training Format (entry.1479496934) in excel-google-sheets-training-v13.html.
-  [2026-12-17 10:12] Wired verified Google Form entry ID for Fee (entry.400217378) in excel-google-sheets-training-v14.html so all five fields (Submission Date, Role Type, Class, Training Format, and Fee) auto-populate 100% upon opening the registration form.
+  [2026-12-16 19:40] Refined code structure, added smooth scroll to booking box, externalized portrait image path (rosman-muji.jpg) with automatic initials fallback, and provided complete copy-pasteable HTML block.
+  [2026-12-17 17:26] Updated Google Form pre-fill mapping to include Duration (entry.708743732), Fee/Pax (entry.1787956803), Total Fee (entry.400217378), and Payment Status defaulted to "Pending" (entry.617773025), alongside Submission Date, Role Type, Class, and Training Format.
 -->
 <html lang="en">
 <head>
@@ -441,17 +438,11 @@
     .form-url {
       width: 100%;
       padding: 10px;
-      margin: 8px 0 8px;
+      margin: 8px 0 14px;
       border: 1px solid #99f6e4;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       background: #fff;
-      color: #0f766e;
-    }
-    .prefill-hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 14px;
     }
     .action-row {
       display: flex;
@@ -474,7 +465,8 @@
         <img
           class="trainer-photo"
           src="rosman-muji.jpg"
-          alt="Rosman Muji — Excel & Google Sheets Instructor"
+          alt="Rosman Muji"
+          onerror="this.style.display='none'; this.parentElement.textContent='RM';"
         />
       </div>
       <div class="trainer-info">
@@ -544,7 +536,7 @@
           <tr class="track-header">
             <td colspan="4">
               <div class="track-flex">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                   <line x1="3" y1="9" x2="21" y2="9"></line>
                   <line x1="3" y1="15" x2="21" y2="15"></line>
@@ -572,7 +564,7 @@
             </td>
             <td>
               <span class="duration-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 2 hours
               </span>
             </td>
@@ -602,7 +594,7 @@
             </td>
             <td>
               <span class="duration-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 2 hrs/day &times; 2 days
               </span>
             </td>
@@ -632,7 +624,7 @@
             </td>
             <td>
               <span class="duration-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 2 hrs/session &times; 4 days
               </span>
             </td>
@@ -649,7 +641,7 @@
           <tr class="track-header sheets">
             <td colspan="4">
               <div class="track-flex">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                   <polyline points="14 2 14 8 20 8"></polyline>
                   <line x1="8" y1="13" x2="16" y2="13"></line>
@@ -678,7 +670,7 @@
             </td>
             <td>
               <span class="duration-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 2 hours
               </span>
             </td>
@@ -707,7 +699,7 @@
             </td>
             <td>
               <span class="duration-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 2 hrs/day &times; 2 days
               </span>
             </td>
@@ -738,7 +730,7 @@
             </td>
             <td>
               <span class="duration-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 2 hrs/session &times; 4 days
               </span>
             </td>
@@ -786,8 +778,8 @@
           <label for="roleSelect">1. Your Role / Goal</label>
           <select id="roleSelect">
             <option value="University Student (Project Submission)">University Student (Project Submission)</option>
-            <option value="Executive (Project & Accounting)">Executive (Project &amp; Accounting)</option>
-            <option value="Management (Data Analysis & Reporting)">Management (Data Analysis &amp; Reporting)</option>
+            <option value="Executive (Project &amp; Accounting)">Executive (Project &amp; Accounting)</option>
+            <option value="Management (Data Analysis &amp; Reporting)">Management (Data Analysis &amp; Reporting)</option>
             <option value="Operations / Admin / Business Owner (Daily Routine Automation)">Operations / Admin (Daily Automation)</option>
           </select>
         </div>
@@ -795,21 +787,21 @@
         <div>
           <label for="courseSelect">2. Choose Your Class</label>
           <select id="courseSelect">
-            <option value="Excel Application Basics" data-base="50">Excel: Application Basics (2 hrs)</option>
-            <option value="Excel Application Basic Programming" data-base="100">Excel: Basic Programming (2 hrs &times; 2 days)</option>
-            <option value="Excel Apps Advance Programming" data-base="200">Excel: Advance Programming (2 hrs &times; 4 days)</option>
-            <option value="Google Sheet Application Basics" data-base="50">Google Sheets: Application Basics (2 hrs)</option>
-            <option value="Google Sheet Application Basic Programming" data-base="100">Google Sheets: Basic Programming (2 hrs &times; 2 days)</option>
-            <option value="Google Sheet Apps Advance Programming" data-base="200">Google Sheets: Advance Programming (2 hrs &times; 4 days)</option>
+            <option value="Excel Application Basics" data-base="50" data-duration="2 hours">Excel: Application Basics (2 hrs)</option>
+            <option value="Excel Application Basic Programming" data-base="100" data-duration="2 hrs/day × 2 days">Excel: Basic Programming (2 hrs × 2 days)</option>
+            <option value="Excel Apps Advance Programming" data-base="200" data-duration="2 hrs/session × 4 days">Excel: Advance Programming (2 hrs × 4 days)</option>
+            <option value="Google Sheet Application Basics" data-base="50" data-duration="2 hours">Google Sheets: Application Basics (2 hrs)</option>
+            <option value="Google Sheet Application Basic Programming" data-base="100" data-duration="2 hrs/day × 2 days">Google Sheets: Basic Programming (2 hrs × 2 days)</option>
+            <option value="Google Sheet Apps Advance Programming" data-base="200" data-duration="2 hrs/session × 4 days">Google Sheets: Advance Programming (2 hrs × 4 days)</option>
           </select>
         </div>
 
         <div>
           <label for="modeSelect">3. Choose Training Format</label>
           <select id="modeSelect">
-            <option value="1-to-1 Face-to-Face (Physical)" data-discount="0" data-physical="true">1-to-1 Face-to-Face (Physical)</option>
-            <option value="1-to-1 Online" data-discount="0" data-physical="false">1-to-1 Online</option>
-            <option value="Group of 5 Face-to-Face (Physical)" data-discount="0.10" data-physical="true">Group of 5 Physical (10% Off)</option>
+            <option value="1-to-1 Face-to-Face (Physical)" data-discount="0" data-pax="1" data-physical="true">1-to-1 Face-to-Face (Physical)</option>
+            <option value="1-to-1 Online" data-discount="0" data-pax="1" data-physical="false">1-to-1 Online</option>
+            <option value="Group of 5 Face-to-Face (Physical)" data-discount="0.10" data-pax="5" data-physical="true">Group of 5 Physical (10% Off)</option>
           </select>
         </div>
       </div>
@@ -825,9 +817,6 @@
           type="text"
           readonly
         />
-        <div class="prefill-hint">
-          Opens your live Class Registration Google Form with today's Submission Date, Role Type, Class, Training Format, and Fee automatically pre-filled!
-        </div>
         <div class="action-row">
           <a
             id="openFormLink"
@@ -852,18 +841,20 @@
   </main>
 
   <script>
-    // [2026-12-17 10:12] Live Class Registration Google Form URL with all 5 verified entry IDs
+    // [2026-12-17 17:26] Live Google Form pre-fill configuration (Rosman Muji)
     const GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMf69lItwx7BGEX0BLSFGj26UqY7E32OHtxCMjahGv_KwWAQ/viewform";
+    const TRAINER_WHATSAPP = "60193827279";
 
     const FORM_FIELDS = {
       submissionDate: "entry.212453366",
-      role: "entry.493980699",
-      course: "entry.521687082",
-      mode: "entry.1479496934",
-      fee: "entry.400217378"
+      roleType: "entry.493980699",
+      className: "entry.521687082",
+      trainingFormat: "entry.1479496934",
+      duration: "entry.708743732",
+      feePerPax: "entry.1787956803",
+      totalFee: "entry.400217378",
+      paymentStatus: "entry.617773025"
     };
-
-    const TRAINER_WHATSAPP = "60193827279";
 
     const roleSelect = document.getElementById("roleSelect");
     const courseSelect = document.getElementById("courseSelect");
@@ -877,21 +868,26 @@
     const copyBtn = document.getElementById("copyBtn");
     const copyStatus = document.getElementById("copyStatus");
 
-    function getTodayLocalISO() {
+    function getLocalTodayISO() {
       const now = new Date();
-      const offsetMs = now.getTimezoneOffset() * 60000;
-      return new Date(now.getTime() - offsetMs).toISOString().split("T")[0];
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
     }
 
-    function buildPrefilledFormUrl(role, course, mode, feeFormValue) {
-      const url = new URL(GOOGLE_FORM_BASE_URL);
-      url.searchParams.set("usp", "pp_url");
-      url.searchParams.set(FORM_FIELDS.submissionDate, getTodayLocalISO());
-      url.searchParams.set(FORM_FIELDS.role, role);
-      url.searchParams.set(FORM_FIELDS.course, course);
-      url.searchParams.set(FORM_FIELDS.mode, mode);
-      url.searchParams.set(FORM_FIELDS.fee, feeFormValue);
-      return url.toString();
+    function buildPrefilledUrl(role, course, mode, duration, feePerPaxValue, totalFeeValue) {
+      const params = new URLSearchParams();
+      params.set("usp", "pp_url");
+      params.set(FORM_FIELDS.submissionDate, getLocalTodayISO());
+      params.set(FORM_FIELDS.roleType, role);
+      params.set(FORM_FIELDS.className, course);
+      params.set(FORM_FIELDS.trainingFormat, mode);
+      params.set(FORM_FIELDS.duration, duration);
+      params.set(FORM_FIELDS.feePerPax, String(feePerPaxValue));
+      params.set(FORM_FIELDS.totalFee, String(totalFeeValue));
+      params.set(FORM_FIELDS.paymentStatus, "Pending");
+      return `${GOOGLE_FORM_BASE_URL}?${params.toString()}`;
     }
 
     function updateFormDetails() {
@@ -900,40 +896,58 @@
       const selectedModeOption = modeSelect.options[modeSelect.selectedIndex];
 
       const courseName = selectedCourseOption.value;
+      const durationText = selectedCourseOption.dataset.duration;
       const basePrice = parseFloat(selectedCourseOption.dataset.base);
       const modeName = selectedModeOption.value;
       const discount = parseFloat(selectedModeOption.dataset.discount);
+      const paxCount = parseInt(selectedModeOption.dataset.pax, 10);
       const isPhysical = selectedModeOption.dataset.physical === "true";
 
-      const finalPerPerson = basePrice * (1 - discount);
-      let feeDisplayText = `RM ${finalPerPerson.toFixed(2)} per person`;
-      let feeFormValue = `RM ${finalPerPerson.toFixed(2)} / pax`;
+      const feePerPax = Math.round(basePrice * (1 - discount));
+      const totalFee = feePerPax * paxCount;
+
+      let feeDisplayText = `RM ${feePerPax.toFixed(2)} per person (Total: RM ${totalFee.toFixed(2)})`;
       if (discount > 0) {
-        const groupTotal = finalPerPerson * 5;
-        feeDisplayText += ` (10% group discount applied — RM ${groupTotal.toFixed(2)} total for 5 pax)`;
-        feeFormValue = `RM ${finalPerPerson.toFixed(2)} / pax (RM ${groupTotal.toFixed(2)} for 5 pax)`;
+        feeDisplayText = `RM ${feePerPax.toFixed(2)} per person — 10% group discount applied (Total: RM ${totalFee.toFixed(2)} for ${paxCount} pax)`;
       }
 
-      const prefilledUrl = buildPrefilledFormUrl(selectedRole, courseName, modeName, feeFormValue);
+      const prefilledUrl = buildPrefilledUrl(
+        selectedRole,
+        courseName,
+        modeName,
+        durationText,
+        feePerPax,
+        totalFee
+      );
 
       const venueNote = isPhysical
         ? `<br>Venue: <strong>Customer-provided place in Klang Valley (other locations subject to prior mutual agreement by all parties)</strong>`
         : `<br>Venue: <strong>Online session link provided upon confirmation</strong>`;
 
       selectionSummary.innerHTML = `
-        Selected: <strong>${courseName}</strong> (${modeName})<br>
+        Selected: <strong>${courseName}</strong> (${modeName}) &bull; Duration: <strong>${durationText}</strong><br>
         Profile: <strong>${selectedRole}</strong> &bull; Fee: <strong>${feeDisplayText}</strong>${venueNote}<br>
-        Requirement: <strong>Own laptop (Windows OS) with Microsoft Excel 2020 or above installed</strong>
+        Payment Status: <strong>Pending</strong> (auto-filled in form) &bull; Requirement: <strong>Own Windows OS laptop with Excel 2020+</strong>
       `;
       formUrlInput.value = prefilledUrl;
       openFormLink.href = prefilledUrl;
 
       const waMessage = encodeURIComponent(
-        `Hi En. Rosman Muji, I would like to register for:\n` +
-        `- Class: ${courseName}\n` +
-        `- Format: ${modeName}\n` +
-        `- Role: ${selectedRole}\n` +
-        `- Fee: ${feeDisplayText}`
+        `Hi En. Rosman Muji, I would like to register for:
+` +
+        `- Class: ${courseName}
+` +
+        `- Duration: ${durationText}
+` +
+        `- Format: ${modeName}
+` +
+        `- Role: ${selectedRole}
+` +
+        `- Fee/Pax: RM ${feePerPax.toFixed(2)}
+` +
+        `- Total Fee: RM ${totalFee.toFixed(2)}
+` +
+        `- Payment Status: Pending`
       );
       whatsappConfirmLink.href = `https://wa.me/${TRAINER_WHATSAPP}?text=${waMessage}`;
     }
@@ -941,7 +955,7 @@
     revealBtn.addEventListener("click", () => {
       updateFormDetails();
       formBox.style.display = "block";
-      revealBtn.textContent = "Pre-Filled Registration Link Ready Below";
+      revealBtn.textContent = "Pre-Filled Registration Link Revealed Below";
       formBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
