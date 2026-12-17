@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<!--
+  Changelog:
+  [2026-12-16 18:02] Added "Who Should Attend" target customer section covering University Students, Executives, Management, and Operations/Admin for routine automation.
+  [2026-12-16 18:07] Added Participant Role dropdown selector to the booking section and packaged complete standalone HTML file.
+  [2026-12-16 18:22] Added tabular Course Syllabus & Pricing schedule with inline SVG technical icons, duration badges, RM pricing tags, and updated booking selector labels.
+  [2026-12-16 18:25] Added per-person pricing clarification, 10% Group of 5 discount column (RM 45 / RM 90 / RM 180 per pax), group discount banner, and dynamic fee calculation in the booking summary.
+  [2026-12-16 18:27] Added venue policy note clarifying that customers provide the venue/place for all face-to-face physical sessions, plus dynamic venue reminder in the booking confirmation box.
+  [2026-12-16 18:37] Updated headline and descriptions from "Data Cleansing" to "Data Manipulation", and updated physical venue terms to Klang Valley (with other locations subject to prior mutual agreement by all parties).
+  [2026-12-16 18:44] Added Technical Prerequisites callout requiring participants to bring their own Windows OS laptop with Microsoft Excel version 2020 or above installed, plus dynamic requirement reminder in the booking summary.
+  [2026-12-16 18:56] Added "Your Trainer & Contact" profile card featuring Rosman Muji's portrait photo, 20+ years spreadsheet & 35 years software development background, phone number (+60 19-382 7279), and direct WhatsApp inquiry button with pre-filled course details.
+  [2026-12-16 19:49] Re-embedded Rosman Muji's portrait photo directly as a compact base64 JPEG (~6 KB) inside excel-google-sheets-training-v10.html.
+  [2026-12-17 07:23] Added dynamic Google Form pre-fill URL builder in excel-google-sheets-training-v11.html.
+  [2026-12-17 09:48] Wired live Google Form URL and automatic today's Submission Date pre-fill (entry.212453366) in excel-google-sheets-training-v12.html.
+  [2026-12-17 10:04] Wired verified Google Form entry IDs for Role Type (entry.493980699), Class (entry.521687082), and Training Format (entry.1479496934) in excel-google-sheets-training-v13.html.
+  [2026-12-17 10:12] Wired verified Google Form entry ID for Fee (entry.400217378) in excel-google-sheets-training-v14.html so all five fields (Submission Date, Role Type, Class, Training Format, and Fee) auto-populate 100% upon opening the registration form.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel &amp; Google Sheets Practical Training — Rosman Muji</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    }
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+    .intro {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+    .trainer-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    .trainer-avatar-wrap {
+      position: relative;
+      width: 104px;
+      height: 124px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f766e;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+      flex-shrink: 0;
+    }
+    .trainer-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .trainer-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.22rem;
+      color: var(--primary-dark);
+    }
+    .trainer-role {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .trainer-bio {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .whatsapp-btn:hover {
+      background: #15803d;
+    }
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .phone-pill:hover {
+      background: #f8fafc;
+    }
+    @media (max-width: 560px) {
+      .container {
+        padding: 20px 16px;
+      }
+      .trainer-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .contact-actions {
+        justify-content: center;
+      }
+    }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .audience-card {
+      border: 1px solid #ccfbf1;
+      background: #f0fdfa;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .audience-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+    .audience-card span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .table-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .table-header-row .section-title {
+      margin: 0;
+    }
+    .promo-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      background: #fff;
+    }
+    .pricing-table th {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .pricing-table td {
+      padding: 15px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: middle;
+    }
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .pricing-table tbody tr:hover {
+      background: #f0fdfa;
+    }
+    .track-header td {
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+    }
+    .track-header.sheets td {
+      background: #115e59;
+    }
+    .track-flex {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .course-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .tech-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #ccfbf1;
+      color: #0f766e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .tech-icon.sheets {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .course-name {
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.96rem;
+    }
+    .course-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .duration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .price-tag {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      background: #ccfbf1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .price-tag.group {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .per-pax {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+    .formats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .format-pill {
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .notes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .info-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .info-note.req-note {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #78350f;
+    }
+    .info-note svg {
+      flex-shrink: 0;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+    .info-note.req-note svg {
+      color: #d97706;
+    }
+    .selector-group {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 10px;
+    }
+    .selector-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+    #formBox {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      background: #f0fdfa;
+    }
+    .summary-text {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+      line-height: 1.55;
+    }
+    .form-url {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 8px;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: #0f766e;
+    }
+    .prefill-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">20+ Years Hands-On Experience</span>
+    <h1>Master Excel &amp; Google Sheets: From Data Manipulation to Custom App Programming</h1>
+    <p class="intro">
+      Learn practical, real-world spreadsheet engineering backed by over two decades of experience in data representation, analysis, data manipulation, advanced cell functions, pivot tables, charting, and executive dashboarding.
+    </p>
+
+    <section class="trainer-card" aria-label="Instructor Profile">
+      <div class="trainer-avatar-wrap">
+        <img
+          class="trainer-photo"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAC+AKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0SiiioKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACkNLRQBC08a5BYZ9KZ9rj9D+VQSwlZCQMjNNwR1GPqK9WOEw84qUVv5nlzxleEnFvbyLLXUadcn6Co2u05wM1CRmlK5HFOOCw8d1f5i+t1ntYlW6U9QaDcqvQZ96gC0hT2ojhMNJ7fmJ4qukW4p1lzgYI7VLWch8tg45HcVrIwdQwrhx2GjQkuXaR24OrKrG0t0OoooryjtCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAEKgjBHFQvZxt0+U/SrFFaU69Sm7wdiJUoT+JFOO3aN8lsgCrZIHU0tNcZUgdaupUnWkpSLhTjST5UUL+8NvbPMi5KjjPAz2qHRb25vIZHuChKuAAi4GMVckijmQxyorqeCGGRT0ijhXbFGqL/dUYFerTxVFUXSlT97vd99LW28zzp4ep7VT59O1l+f9dBW5U1c05s2uD2OKrD7h9au2S7bfJ7nNedjqi9hJdzswVN+2jLsWaKKK8Q9UKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACmmnUnU4oAb/FVi1PyOPRqrkYkAqe0P+tX0b+grpwTtXXyMcan7K67k9FFFeoeWFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAB2rNvpDb3sM6rncCpG4DPStKqGoKGEW4Ajew5+gNduCklV17M5cXFyhp3RYtJmuYBI6bST03ZqeyPyOP9qorVdkIUDAB4FPsz+8lHoaVZpuvFd/0NMO7Ok32/yLNFFFeOeoFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABVO7UPLArfdy38qt1Wuv9fb/7x/lXTg3+/iYYr+AzP1TUY9LszcSDcM4CjqTUmi6tHqsBYLskjOGT+lY/jP8A5BQ+tYnhzVItJ0+4lk5LPhF7k17tLAqeEdS3vX0PJnXcayi37trv+uh6VSYA5xzWbpWsx6hA0kn7po13SAnp7+9U38U20jSJbxSyMhAAAHze9edHDVZy5VHX1Ol1acVdvQ6CioLSZ7i2SR4njZhyjjkVPVSTTsy07q4UUUUhhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFVrj/AF8H1b+VWaq3H+uh+rU47kvc43xtk6bHjtJ/SuEtbSS7lEcak88kD7o9a9j8R6SNW08wg4dTuU+9cXomlXthq0cU9sdvI3kcdO1fQ4TGQjh2luux51ehJ1U+l7F/w6/2PUpdPlX51YAHHDYHU13Ncz4jtpbe6i1S1jJ2kGUKM5ArYsNWtr+2WWNwGA+ZCfmU+hFeXiV7Re1gt9/JndR918kmX6Ki+0ReZ5fmJv8A7u4ZqWuW1joCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACqk25p0RRkjn86t9elc54v1C40zTWu7aVo2QqCRzkE46V04ajKvUVKO7Mqk1CLk9kdB5Z9aPKPrWRoniCLVLUuW8sxgbs8Z4zmtIX9sQNs6EkZ4YGqnh6kJOMlsZwxFKcVKLM7xHrcmh2kc0cAkLvtOemOprlrjxpcXsfl/Y0XcRyDngnFV/G+qQ3l3b20EvmeU2Wx05rmo5f3w3DC98V6+EwUXRVScNe5x1cU+ZxT0O707W/wB2bO4T5ZflR+u4nj+VdF4esfsU0kfmFxtBBxjqTXk15dyy3mQ+1IiNpHBrq/DXjGSG3ljv/wB4I1ysn8RHvWNfASjSc09jSlX5pqMj0yisrSNct9Wt5ZYmAMbEEZ9O9JpuqS6gWKW4WFWK+YzcN7ivL9lOzaWi3OznjdLualFFIyh1KnoRisyhaKjggS3iEaZwO571JQAUUUUAFFFFABRRRQAUUUUAFFFFABVHU9Ng1S2+z3AYx53EA9f85q9RUzhGceWSuipRUlZnE6/8P9OvLZpLaNYZlBKleN3sa8hmt7zSb2SKSMpJEe/8j9a+jqwfEPhaz123xJGElUZWQfezXXh8a4e5LVHNVwqlrDc8SfxPqLweS1w2M596x2JZy5OSec10mq+EdR00s7RF4gcBlrnjG4B+Q9cdK92jGlJc1O2p5dTnj7s9zX0bVfsj/ZlU+VId8mB37Y9a7fw3q9tcy3Fpby7njJco3B98V5t5U+9JYo24IBODWjpk11YanFdohLRnJ4J475qMTQjUi7PVm1GvKFtNj2qORZU3KcjOKdWZp1+b2389Y9i44z39a0lO5QfUV89KLi7M9ZNPVDqKKKQwooooAKKKKACiiigAooooAKKKKACiiigAooooAQjIwalVdq4pEU9TUla0o/aZjVlf3UFFFFbGIjKHGDyKjjt4ogQiBc+lS0Ucqvew7u1gpFXauBS0UDCq09ukkb5UDPOas0U4ycXdCcU1ZnmPi7Rktbl7mP92r9AOnuK56O9lNisG0BU/iB5xXrWvaMNW0+WEdWGVPoa8rvbC4s7l7aSPaynrjv6172Frxr0+Wo9V/Vzw8RTdGd4LctWV2zRJCJGA2kkHqa67wlqE0txJaO+5EXIB5xXm109xZSq6Eq2AQfXNdp4JupJ28x2LMy/MfwrTFU4qDk9rGuHquU1Hod5RRRXiHrBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFcR4w0cSxyXUagSAZJHcV29VdRsxe2bxHgnofQ1thqzo1FNGeIpKpTcWeQ3c0M9nGjLiSInLd8VY8KagLfVFEh+WThvp2rR8VeHLi33SpH0OWwK49GaGUMpKsrZBHavp8O6WKocqd1/Vj5+sqtCqnazR7fRXJeFvES3duLadf368Bv7wrra+arUpUpuE1qexTqxqR5osKKKKzNAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKbIu+Nl9RTqKAPHvFelJZXz4XAk+b6GuO2sW24yc4AFe0eKNBGrWhaM4mj5U46+1eT3FtLZXLRzRlXQ8g9q+qwGIjWo8r3R89jKTp1L9GdV4T8OGeZLiVfkB6EdRXo6IqIFUYAGAK5jwjr9veWcdiE8qeNcbM/eHvXUV4eOnWlVfP8j08JCnCmuQKKKK4jrCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAztT0qHU4WSTcGIwGU4Irj7nw5cWG6S4tzNbY++vUfUV6HSMA6lWGQeoNb0sVUpKyd12ZhUwtOq7tWfczNAsY7LTohGG/eKGbcMc1p0gAAwOlLWE5ucnJ9TaoqcVCOwUUUVJQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/9k="
+          alt="Rosman Muji — Excel & Google Sheets Instructor"
+        />
+      </div>
+      <div class="trainer-info">
+        <h2>Rosman Muji</h2>
+        <span class="trainer-role">Principal Spreadsheet &amp; Automation Trainer &bull; Klang Valley</span>
+        <p class="trainer-bio">
+          Over 20 years of hands-on experience in Excel &amp; Google Sheets engineering and 35 years in software development—helping students, executives, and management automate manual workflows.
+        </p>
+        <div class="contact-actions">
+          <a
+            class="whatsapp-btn"
+            href="https://wa.me/60193827279?text=Hi%20En.%20Rosman%20Muji%2C%20I%20am%20interested%20in%20your%20Excel%20%26%20Google%20Sheets%20Practical%20Training."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            WhatsApp: +60 19-382 7279
+          </a>
+          <a class="phone-pill" href="tel:+60193827279">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            Call 019-382 7279
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Who Should Attend</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <strong>1. University Students</strong>
+        <span>Structure and manipulate raw research datasets, build accurate calculations, and create clear charts for final-year projects and thesis submissions.</span>
+      </div>
+      <div class="audience-card">
+        <strong>2. Executives (Project &amp; Accounting)</strong>
+        <span>Streamline project tracking, financial reconciliations, invoicing, and daily accounting workflows with confidence.</span>
+      </div>
+      <div class="audience-card">
+        <strong>3. Management &amp; Team Leads</strong>
+        <span>Turn raw operational numbers into executive dashboards, KPI summaries, and clear decision-making reports.</span>
+      </div>
+      <div class="audience-card">
+        <strong>4. Admin, Operations &amp; Business Owners</strong>
+        <span>Automate repetitive daily data entry, file merging, and routine spreadsheet tasks to eliminate slow manual work.</span>
+      </div>
+    </div>
+
+    <div class="table-header-row">
+      <h2 class="section-title">Course Tracks &amp; Pricing Schedule</h2>
+      <span class="promo-pill">10% OFF per person for Group of 5</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Module &amp; Technical Scope</th>
+            <th>Duration</th>
+            <th>1-to-1 Fee</th>
+            <th>Group of 5 (10% Off)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="track-header">
+            <td colspan="4">
+              <div class="track-flex">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="3" y1="15" x2="21" y2="15"></line>
+                  <line x1="9" y1="9" x2="9" y2="21"></line>
+                </svg>
+                <span>Microsoft Excel Track</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="course-cell">
+                <div class="tech-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </div>
+                <div>
+                  <span class="course-name">Excel Application Basics</span>
+                  <span class="course-desc">Data manipulation, formulas, pivot tables, charts &amp; dashboards</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="duration-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                2 hours
+              </span>
+            </td>
+            <td>
+              <span class="price-tag">RM 50.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+            <td>
+              <span class="price-tag group">RM 45.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="course-cell">
+                <div class="tech-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                </div>
+                <div>
+                  <span class="course-name">Excel Application Basic Programming</span>
+                  <span class="course-desc">Workflow automation &amp; foundational scripting</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="duration-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                2 hrs/day &times; 2 days
+              </span>
+            </td>
+            <td>
+              <span class="price-tag">RM 100.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+            <td>
+              <span class="price-tag group">RM 90.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="course-cell">
+                <div class="tech-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <span class="course-name">Excel Apps Advance Programming</span>
+                  <span class="course-desc">Custom business tools &amp; complex automated systems</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="duration-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                2 hrs/session &times; 4 days
+              </span>
+            </td>
+            <td>
+              <span class="price-tag">RM 200.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+            <td>
+              <span class="price-tag group">RM 180.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+          </tr>
+
+          <tr class="track-header sheets">
+            <td colspan="4">
+              <div class="track-flex">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="16" y2="17"></line>
+                </svg>
+                <span>Google Sheets Track</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="course-cell">
+                <div class="tech-icon sheets" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </div>
+                <div>
+                  <span class="course-name">Google Sheet Application Basics</span>
+                  <span class="course-desc">Data manipulation, functions, pivot tables, charts &amp; dashboards</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="duration-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                2 hours
+              </span>
+            </td>
+            <td>
+              <span class="price-tag">RM 50.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+            <td>
+              <span class="price-tag group">RM 45.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="course-cell">
+                <div class="tech-icon sheets" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </div>
+                <div>
+                  <span class="course-name">Google Sheet Application Basic Programming</span>
+                  <span class="course-desc">Google Apps Script fundamentals &amp; triggers</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="duration-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                2 hrs/day &times; 2 days
+              </span>
+            </td>
+            <td>
+              <span class="price-tag">RM 100.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+            <td>
+              <span class="price-tag group">RM 90.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="course-cell">
+                <div class="tech-icon sheets" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </div>
+                <div>
+                  <span class="course-name">Google Sheet Apps Advance Programming</span>
+                  <span class="course-desc">Custom web apps, integrations &amp; automated systems</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="duration-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                2 hrs/session &times; 4 days
+              </span>
+            </td>
+            <td>
+              <span class="price-tag">RM 200.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+            <td>
+              <span class="price-tag group">RM 180.00</span>
+              <span class="per-pax">per person</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <label>Available Training Modes &amp; Requirements:</label>
+      <div class="formats">
+        <span class="format-pill">1-to-1 Face-to-Face (Physical &mdash; Klang Valley)</span>
+        <span class="format-pill">1-to-1 Online</span>
+        <span class="format-pill">Small Group of 5 (Physical &mdash; Klang Valley, 10% Off)</span>
+      </div>
+      <div class="notes-stack">
+        <div class="info-note req-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="2" y1="20" x2="22" y2="20"></line>
+          </svg>
+          <span><strong>Hardware &amp; Software Requirement:</strong> Participants must bring/use their own laptop running <strong>Windows OS</strong> with <strong>Microsoft Excel (version 2020 or above)</strong> installed.</span>
+        </div>
+        <div class="info-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span><strong>Venue &amp; Coverage Area:</strong> Physical face-to-face sessions cover the <strong>Klang Valley</strong> area, and the customer/participant shall provide the training venue or meeting place. Sessions outside the Klang Valley are subject to prior mutual agreement by all parties.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="selector-group">
+      <div class="selector-row">
+        <div>
+          <label for="roleSelect">1. Your Role / Goal</label>
+          <select id="roleSelect">
+            <option value="University Student (Project Submission)">University Student (Project Submission)</option>
+            <option value="Executive (Project & Accounting)">Executive (Project &amp; Accounting)</option>
+            <option value="Management (Data Analysis & Reporting)">Management (Data Analysis &amp; Reporting)</option>
+            <option value="Operations / Admin / Business Owner (Daily Routine Automation)">Operations / Admin (Daily Automation)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="courseSelect">2. Choose Your Class</label>
+          <select id="courseSelect">
+            <option value="Excel Application Basics" data-base="50">Excel: Application Basics (2 hrs)</option>
+            <option value="Excel Application Basic Programming" data-base="100">Excel: Basic Programming (2 hrs &times; 2 days)</option>
+            <option value="Excel Apps Advance Programming" data-base="200">Excel: Advance Programming (2 hrs &times; 4 days)</option>
+            <option value="Google Sheet Application Basics" data-base="50">Google Sheets: Application Basics (2 hrs)</option>
+            <option value="Google Sheet Application Basic Programming" data-base="100">Google Sheets: Basic Programming (2 hrs &times; 2 days)</option>
+            <option value="Google Sheet Apps Advance Programming" data-base="200">Google Sheets: Advance Programming (2 hrs &times; 4 days)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modeSelect">3. Choose Training Format</label>
+          <select id="modeSelect">
+            <option value="1-to-1 Face-to-Face (Physical)" data-discount="0" data-physical="true">1-to-1 Face-to-Face (Physical)</option>
+            <option value="1-to-1 Online" data-discount="0" data-physical="false">1-to-1 Online</option>
+            <option value="Group of 5 Face-to-Face (Physical)" data-discount="0.10" data-physical="true">Group of 5 Physical (10% Off)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="revealBtn" class="btn" type="button">Book Training &amp; Show Pre-Filled Registration Form</button>
+
+      <div id="formBox" aria-live="polite">
+        <div class="summary-text" id="selectionSummary"></div>
+        <strong>Pre-Filled Google Form Registration Link:</strong>
+        <input
+          id="formUrlInput"
+          class="form-url"
+          type="text"
+          readonly
+        />
+        <div class="prefill-hint">
+          Opens your live Class Registration Google Form with today's Submission Date, Role Type, Class, Training Format, and Fee automatically pre-filled!
+        </div>
+        <div class="action-row">
+          <a
+            id="openFormLink"
+            class="btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open Pre-Filled Form</a>
+          <a
+            id="whatsappConfirmLink"
+            class="whatsapp-btn"
+            style="padding: 14px 20px; border-radius: 10px; font-size: 0.98rem;"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Send Selection via WhatsApp</a>
+          <button id="copyBtn" class="btn btn-secondary" type="button">Copy Link</button>
+          <span id="copyStatus" style="font-size: 0.9rem;"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // [2026-12-17 10:12] Live Class Registration Google Form URL with all 5 verified entry IDs
+    const GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScMf69lItwx7BGEX0BLSFGj26UqY7E32OHtxCMjahGv_KwWAQ/viewform";
+
+    const FORM_FIELDS = {
+      submissionDate: "entry.212453366",
+      role: "entry.493980699",
+      course: "entry.521687082",
+      mode: "entry.1479496934",
+      fee: "entry.400217378"
+    };
+
+    const TRAINER_WHATSAPP = "60193827279";
+
+    const roleSelect = document.getElementById("roleSelect");
+    const courseSelect = document.getElementById("courseSelect");
+    const modeSelect = document.getElementById("modeSelect");
+    const revealBtn = document.getElementById("revealBtn");
+    const formBox = document.getElementById("formBox");
+    const selectionSummary = document.getElementById("selectionSummary");
+    const formUrlInput = document.getElementById("formUrlInput");
+    const openFormLink = document.getElementById("openFormLink");
+    const whatsappConfirmLink = document.getElementById("whatsappConfirmLink");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function getTodayLocalISO() {
+      const now = new Date();
+      const offsetMs = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offsetMs).toISOString().split("T")[0];
+    }
+
+    function buildPrefilledFormUrl(role, course, mode, feeFormValue) {
+      const url = new URL(GOOGLE_FORM_BASE_URL);
+      url.searchParams.set("usp", "pp_url");
+      url.searchParams.set(FORM_FIELDS.submissionDate, getTodayLocalISO());
+      url.searchParams.set(FORM_FIELDS.role, role);
+      url.searchParams.set(FORM_FIELDS.course, course);
+      url.searchParams.set(FORM_FIELDS.mode, mode);
+      url.searchParams.set(FORM_FIELDS.fee, feeFormValue);
+      return url.toString();
+    }
+
+    function updateFormDetails() {
+      const selectedRole = roleSelect.value;
+      const selectedCourseOption = courseSelect.options[courseSelect.selectedIndex];
+      const selectedModeOption = modeSelect.options[modeSelect.selectedIndex];
+
+      const courseName = selectedCourseOption.value;
+      const basePrice = parseFloat(selectedCourseOption.dataset.base);
+      const modeName = selectedModeOption.value;
+      const discount = parseFloat(selectedModeOption.dataset.discount);
+      const isPhysical = selectedModeOption.dataset.physical === "true";
+
+      const finalPerPerson = basePrice * (1 - discount);
+      let feeDisplayText = `RM ${finalPerPerson.toFixed(2)} per person`;
+      let feeFormValue = `RM ${finalPerPerson.toFixed(2)} / pax`;
+      if (discount > 0) {
+        const groupTotal = finalPerPerson * 5;
+        feeDisplayText += ` (10% group discount applied — RM ${groupTotal.toFixed(2)} total for 5 pax)`;
+        feeFormValue = `RM ${finalPerPerson.toFixed(2)} / pax (RM ${groupTotal.toFixed(2)} for 5 pax)`;
+      }
+
+      const prefilledUrl = buildPrefilledFormUrl(selectedRole, courseName, modeName, feeFormValue);
+
+      const venueNote = isPhysical
+        ? `<br>Venue: <strong>Customer-provided place in Klang Valley (other locations subject to prior mutual agreement by all parties)</strong>`
+        : `<br>Venue: <strong>Online session link provided upon confirmation</strong>`;
+
+      selectionSummary.innerHTML = `
+        Selected: <strong>${courseName}</strong> (${modeName})<br>
+        Profile: <strong>${selectedRole}</strong> &bull; Fee: <strong>${feeDisplayText}</strong>${venueNote}<br>
+        Requirement: <strong>Own laptop (Windows OS) with Microsoft Excel 2020 or above installed</strong>
+      `;
+      formUrlInput.value = prefilledUrl;
+      openFormLink.href = prefilledUrl;
+
+      const waMessage = encodeURIComponent(
+        `Hi En. Rosman Muji, I would like to register for:\n` +
+        `- Class: ${courseName}\n` +
+        `- Format: ${modeName}\n` +
+        `- Role: ${selectedRole}\n` +
+        `- Fee: ${feeDisplayText}`
+      );
+      whatsappConfirmLink.href = `https://wa.me/${TRAINER_WHATSAPP}?text=${waMessage}`;
+    }
+
+    revealBtn.addEventListener("click", () => {
+      updateFormDetails();
+      formBox.style.display = "block";
+      revealBtn.textContent = "Pre-Filled Registration Link Ready Below";
+      formBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    roleSelect.addEventListener("change", updateFormDetails);
+    courseSelect.addEventListener("change", updateFormDetails);
+    modeSelect.addEventListener("change", updateFormDetails);
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(formUrlInput.value);
+        copyStatus.textContent = "Copied!";
+      } catch {
+        formUrlInput.select();
+        document.execCommand("copy");
+        copyStatus.textContent = "Selected—press Ctrl/Cmd+C";
+      }
+    });
+  </script>
+</body>
+</html>
